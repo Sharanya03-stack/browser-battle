@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX University | Home Portal</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --blood-red: #8C0000;
+            --formal-font: 'Playfair Display', serif;
+            --saas-font: 'Inter', sans-serif;
+        }
+
+        body { 
+            font-family: var(--saas-font); 
+            background: #ffffff; 
+            color: #1a1a1a; 
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3, .nav-link { 
+            font-family: var(--formal-font); 
+        }
+
+        /* Global Smooth Transitions */
+        * { 
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); 
+        }
+
+        /* Glassmorphism Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        /* Mega Menu Dropdown Logic */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 250px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border-top: 4px solid var(--blood-red);
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+
+        /* Hero Image Slider */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide.active { opacity: 1; }
+        
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.3) 100%);
+        }
+
+        /* News Card Custom Styles */
+        .news-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-top: 4px solid transparent;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover {
+            border-top-color: var(--blood-red);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(140,0,0,0.15);
+        }
+        .news-card:hover .news-img {
+            transform: scale(1.08);
+        }
+
+        /* Stats Parallax Background */
+        .stats-bg {
+            background: linear-gradient(rgba(140,0,0,0.95), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=2000');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gray-50 border-b border-gray-100 py-3 px-10 flex flex-col md:flex-row justify-between items-center text-xs relative z-50">
+        <div class="flex items-center gap-4">
+            <span class="text-3xl font-black text-[#8C0000] tracking-tighter uppercase font-serif">APEX UNIVERSITY</span>
+            <div class="h-3 w-[2px] bg-gray-300 hidden md:block"></div>
+            <div class="font-bold tracking-widest text-gray-500 uppercase text-[10px] md:text-xs">
+                NAAC A++ ACCREDITED • UGC RECOGNIZED • ESTD 1998
+            </div>
+        </div>
+        <div id="google_translate_element" class="mt-2 md:mt-0"></div>
+    </div>
+
+    <nav class="glass-nav sticky top-0 z-50 px-10 py-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-4">
+            <img src="logo.png" alt="APEX Logo" class="h-20 w-auto object-contain">
+            <div class="h-10 w-[1px] bg-gray-300"></div>
+            <span class="text-xs font-black uppercase text-gray-400 leading-none tracking-widest">INSPIRING<br>EXCELLENCE</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-8 text-[11px] font-extrabold uppercase tracking-widest text-gray-800">
+            <a href="index.html" class="nav-link text-red-700">Home</a>
+            
+            <div class="dropdown">
+                <a href="#" class="nav-link hover:text-red-700 flex items-center gap-1">
+                    About <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <div class="dropdown-menu animate__animated animate__fadeIn">
+                    <a href="about-college.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">About College</a>
+                    <a href="ceo-desk.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">About COO</a>
+                    <a href="founder.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">Founder</a>
+                    <a href="principal.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700">Principal</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="#" class="nav-link hover:text-red-700 flex items-center gap-1">
+                    Departments <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <div class="dropdown-menu animate__animated animate__fadeIn">
+                    <a href="cse.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">Computer Science (CSE)</a>
+                    <a href="iot.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">CSE (IoT & Cybersecurity)</a>
+                    <a href="Datascience.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">Data Science</a>
+                    <a href="Civil.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700 border-b border-gray-50">Civil Engineering</a>
+                    <a href="Mech.html" class="block px-8 py-3 hover:bg-red-50 hover:text-red-700">Mechanical Engineering</a>
+                </div>
+            </div>
+
+            <a href="facilities.html" class="nav-link hover:text-red-700">Facilities</a>
+            <a href="achievements.html" class="nav-link hover:text-red-700">Achievements</a>
+            <a href="placement.html" class="nav-link hover:text-red-700">Placement</a>
+            <a href="contact-us.html" class="nav-link hover:text-red-700">Contact Us</a>
+        </div>
+    </nav>
+
+    <header class="relative h-[90vh] w-full overflow-hidden bg-black flex items-center">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=2000');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=2000');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=2000');"></div>
+        
+        <div class="hero-gradient absolute inset-0 z-10"></div>
+        
+        <div class="relative z-20 px-10 md:px-24 w-full">
+            <div class="max-w-4xl" data-aos="fade-right" data-aos-duration="1500">
+                <h4 class="text-red-500 font-bold uppercase tracking-widest mb-4 text-sm md:text-base drop-shadow-md">Welcome to Excellence</h4>
+                <h1 class="text-white text-6xl md:text-8xl font-black mb-6 leading-none tracking-tight">REFINING <br><span class="text-[#8C0000]">INTELLIGENCE.</span></h1>
+                <p class="text-gray-200 text-lg md:text-2xl mb-10 font-light max-w-2xl leading-relaxed italic">
+                    "Ranked among India's top private universities for technical education, advanced robotics, and industrial research."
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <a href="academics.html" class="inline-block bg-[#8C0000] text-white px-10 py-4 font-bold uppercase text-[11px] tracking-widest hover:bg-red-700 transition transform hover:-translate-y-1 shadow-xl">Explore Academics</a>        
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer z-30">
+            <a href="#news" class="text-white text-3xl opacity-60 hover:opacity-100 transition">↓</a>
+        </div>
+    </header>
+
+    <section id="news" class="py-24 px-6 md:px-10 max-w-7xl mx-auto bg-white">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+            <div>
+                <h4 class="text-[#8C0000] font-bold uppercase tracking-widest mb-2 text-sm border-l-4 border-red-700 pl-3">Campus Updates</h4>
+                <h2 class="text-5xl font-black text-gray-900">Latest News & Events</h2>
+            </div>
+            <a href="all-news.html" class="mt-6 md:mt-0 text-sm font-bold border-b-2 border-red-800 pb-1 text-[#8C0000] hover:text-gray-900 hover:border-gray-900 transition">
+                View All Archives →
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10">
+            <article class="news-card rounded-2xl shadow-lg flex flex-col group cursor-pointer" data-aos="fade-up" data-aos-delay="100" onclick="window.location.href='news-ai-summit.html';">
+                <div class="relative overflow-hidden h-56 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Tech Conference" class="news-img w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 left-4 bg-[#8C0000] text-white text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest shadow-lg">
+                        Oct 12, 2026
+                    </div>
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <p class="text-[10px] font-black text-red-700 uppercase tracking-widest mb-2">Academics</p>
+                    <h3 class="text-2xl font-bold mb-4 leading-snug group-hover:text-[#8C0000] transition">APEX Hosts Global AI & Web3 Summit</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Industry leaders from Google, Meta, and Tesla gathered to discuss the future of decentralized networks and artificial intelligence.
+                    </p>
+                    <a href="news-ai-summit.html" class="text-gray-900 font-bold text-xs uppercase tracking-widest group-hover:text-[#8C0000] flex items-center gap-2 mt-auto transition">
+                        Read Story <span class="text-lg">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="news-card rounded-2xl shadow-lg flex flex-col group cursor-pointer" data-aos="fade-up" data-aos-delay="200" onclick="window.location.href='news-placements.html';">
+                <div class="relative overflow-hidden h-56 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=800" alt="Graduation" class="news-img w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 left-4 bg-[#8C0000] text-white text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest shadow-lg">
+                        Oct 05, 2026
+                    </div>
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <p class="text-[10px] font-black text-red-700 uppercase tracking-widest mb-2">Placements</p>
+                    <h3 class="text-2xl font-bold mb-4 leading-snug group-hover:text-[#8C0000] transition">Record Breaking 65 LPA Package Secured</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Three students from the Data Science department have secured international placements at elite fintech firms, setting a new university record.
+                    </p>
+                    <a href="news-placements.html" class="text-gray-900 font-bold text-xs uppercase tracking-widest group-hover:text-[#8C0000] flex items-center gap-2 mt-auto transition">
+                        Read Story <span class="text-lg">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="news-card rounded-2xl shadow-lg flex flex-col group cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="window.location.href='news-robotics.html';">
+                <div class="relative overflow-hidden h-56 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="Lab Research" class="news-img w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 left-4 bg-[#8C0000] text-white text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest shadow-lg">
+                        Sep 28, 2026
+                    </div>
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <p class="text-[10px] font-black text-red-700 uppercase tracking-widest mb-2">Innovation</p>
+                    <h3 class="text-2xl font-bold mb-4 leading-snug group-hover:text-[#8C0000] transition">New Heavy Robotics Lab Inaugurated</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">
+                        The Mechanical Engineering department unveils a state-of-the-art facility equipped with 6-axis KUKA arms for advanced manufacturing research.
+                    </p>
+                    <a href="news-robotics.html" class="text-gray-900 font-bold text-xs uppercase tracking-widest group-hover:text-[#8C0000] flex items-center gap-2 mt-auto transition">
+                        Read Story <span class="text-lg">→</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="stats-bg py-24 px-10 text-white text-center">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10">
+            <div data-aos="zoom-in" data-aos-delay="0">
+                <p class="text-5xl md:text-6xl font-black text-[#ff3333] mb-2 font-serif">15k+</p>
+                <p class="text-sm font-bold uppercase tracking-widest text-gray-300">Global Alumni</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="100">
+                <p class="text-5xl md:text-6xl font-black text-[#ff3333] mb-2 font-serif">94%</p>
+                <p class="text-sm font-bold uppercase tracking-widest text-gray-300">Placement Rate</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <p class="text-5xl md:text-6xl font-black text-[#ff3333] mb-2 font-serif">50+</p>
+                <p class="text-sm font-bold uppercase tracking-widest text-gray-300">Advanced Labs</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="300">
+                <p class="text-5xl md:text-6xl font-black text-[#ff3333] mb-2 font-serif">250+</p>
+                <p class="text-sm font-bold uppercase tracking-widest text-gray-300">Corporate Partners</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-10 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <h4 class="text-[#8C0000] font-bold uppercase tracking-widest mb-2 text-sm border-l-4 border-red-700 pl-3">Why Choose Us</h4>
+                <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase text-gray-900">National Credentials</h2>
+                <p class="text-gray-600 leading-loose text-lg mb-8">
+                    APEX University has been consistently recognized as a Tier-1 institution. Our commitment to academic excellence, hands-on research, and industry-integrated learning is reflected in our prestigious national accreditations.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-6 bg-white rounded-xl border-t-4 border-red-700 shadow-md hover:-translate-y-2 transition transform">
+                        <p class="text-4xl font-black text-gray-900 mb-1">A++</p>
+                        <p class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">Highest NAAC Grade</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-xl border-t-4 border-gray-900 shadow-md hover:-translate-y-2 transition transform">
+                        <p class="text-4xl font-black text-[#8C0000] mb-1">Top 100</p>
+                        <p class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">NIRF National Rank</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="h-96 rounded-2xl bg-[url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center relative overflow-hidden shadow-2xl" data-aos="fade-left">
+                <div class="absolute inset-0 bg-white/85 flex items-center justify-center p-12 text-center backdrop-blur-sm">
+                    <p class="text-2xl font-serif italic text-gray-800 leading-relaxed font-bold">
+                        "Empowering the next generation of engineers through research-led teaching and world-class innovation infrastructure."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#8C0000] py-16 px-10 text-center text-white">
+        <div class="max-w-4xl mx-auto" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-5xl font-black mb-4 font-serif">Admissions Open 2026-2027</h2>
+            <p class="text-lg mb-8 text-red-100">Secure your future at India's leading private technical university. Early bird scholarships available for top merit students.</p>
+            <a href="#" class="inline-block bg-white text-[#8C0000] px-12 py-4 font-black uppercase text-xs tracking-widest hover:bg-gray-100 transition shadow-2xl rounded-full">Apply Now</a>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a0a0a] text-white py-16 px-10 text-center border-t border-gray-900">
+        <div class="text-4xl font-black tracking-tighter text-[#8C0000] mb-4 font-serif uppercase">APEX UNIVERSITY</div>
+        <p class="opacity-40 text-[10px] tracking-widest uppercase font-bold">Production-Ready University Portal © 2026 | Built for Excellence</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            easing: 'ease-out-cubic',
+            offset: 100
+        });
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        setInterval(nextSlide, 5000);
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
